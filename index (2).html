@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eng Amer Karim · AK125 — كلمات / محلّل النص وعدّاد الكلمات والقراءة</title>
+<meta name="description" content="محلّل نص: عدد الكلمات والحروف والجمل والفقرات، زمن القراءة، أكثر الكلمات تكرارًا، وتفصيل الحروف عربية/لاتينية. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Engineer",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f7f6f2; --panel:#ffffff; --panel2:#f2f0ea; --line:#ded9cf;
+  --ink:#1a1c22; --dim:#5f6673; --teal:#1f6f8b; --teal2:#2b8aa8;
+  --rust:#c4622d; --good:#2f7d5d;
+  --r:14px; --max:1080px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 420px at 92% -10%, rgba(31,111,139,.10), transparent 62%),
+    radial-gradient(760px 380px at 4% 104%, rgba(196,98,45,.09), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI","Tahoma","Noto Naskh Arabic",system-ui,sans-serif;
+  line-height:1.72;
+}
+.num,.ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+
+header.top{position:sticky;top:0;z-index:40;background:rgba(247,246,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:var(--max);margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px rgba(31,111,139,.5)}
+.badge{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--dim);background:var(--panel)}
+.topnav{margin-inline-start:auto;display:flex;gap:5px;flex-wrap:wrap}
+.topnav a{font-size:14px;color:var(--dim);padding:6px 9px;border-radius:9px;border:1px solid transparent}
+.topnav a:hover{color:var(--ink);border-color:var(--line);text-decoration:none}
+.sndbtn{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 11px;cursor:pointer}
+.sndbtn:hover{border-color:var(--teal)}
+
+.hero{padding:30px 0 8px;display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:center}
+h1{font-size:clamp(24px,3.3vw,37px);line-height:1.34;margin:0 0 10px;letter-spacing:-.2px}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{color:var(--dim);margin:0 0 14px;font-size:16px;max-width:54ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+
+.scene{position:relative;height:196px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden;box-shadow:0 10px 26px rgba(26,28,34,.06)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes sweep{0%{width:0}60%{width:78%}100%{width:78%}}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.hl{animation:sweep 2.6s ease-out forwards}
+.ln{animation:fadeup .7s ease-out backwards}
+.ln:nth-child(2){animation-delay:.15s}
+.ln:nth-child(3){animation-delay:.3s}
+.scene .cap{position:absolute;bottom:8px;inset-inline-start:12px;font-size:12px;color:var(--dim)}
+.scene .cap b{color:var(--teal)}
+
+section{padding:22px 0}
+h2{font-size:clamp(18px,2.2vw,24px);margin:0 0 5px}
+.sub{color:var(--dim);margin:0 0 14px;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 6px 18px rgba(26,28,34,.04)}
+
+textarea.f{
+  width:100%;min-height:190px;resize:vertical;font:inherit;font-size:16px;line-height:1.85;
+  color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;
+}
+textarea.f:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,111,139,.13)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-weight:700;cursor:pointer;border-radius:11px;padding:10px 18px;border:1px solid transparent}
+.btn.p{color:#fff;background:linear-gradient(180deg,var(--teal2),var(--teal))}
+.btn.s{color:var(--ink);background:var(--panel);border-color:var(--line)}
+.btn.s:hover{border-color:var(--teal)}
+.btn:active{transform:translateY(1px)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-top:16px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.kpi .k{font-size:12.5px;color:var(--dim)}
+.kpi .v{font-size:clamp(19px,2.4vw,26px);font-weight:800;direction:ltr;unicode-bidi:isolate;text-align:right;line-height:1.35}
+.kpi.hi{background:linear-gradient(160deg,rgba(31,111,139,.12),rgba(31,111,139,.03));border-color:rgba(31,111,139,.35)}
+.kpi .n{font-size:11.5px;color:#8b8f98}
+
+.cols{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-top:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:15px}
+.panel h3{margin:0 0 10px;font-size:15.5px}
+.words{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.words li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:14px}
+.words .bar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-top:2px}
+.words .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));width:0}
+.words .w{font-weight:700}
+.words .c{color:var(--dim);font-size:12.5px;direction:ltr;unicode-bidi:isolate}
+.muted{color:var(--dim);font-size:14px}
+
+.split{display:flex;flex-direction:column;gap:9px}
+.split .row{display:grid;grid-template-columns:70px 1fr auto;gap:9px;align-items:center;font-size:13.5px;color:var(--dim)}
+.split .tbar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.split .tbar i{display:block;height:100%;width:0}
+.split .ar i{background:var(--teal)}
+.split .la i{background:var(--rust)}
+.split .di i{background:#6b7280}
+.split .ot i{background:#b9b2a6}
+
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fcard h3{margin:0 0 6px;font-size:15.5px}
+.fcard p{margin:0;color:var(--dim);font-size:14px}
+.eq{direction:ltr;unicode-bidi:isolate;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;color:var(--teal);text-align:left;margin:8px 0 0;overflow-x:auto}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:9px}
+summary{cursor:pointer;font-weight:700;font-size:15px}
+details p{color:var(--dim);font-size:14.5px;margin:8px 0 0}
+
+footer{margin-top:20px;border-top:1px solid var(--line);background:var(--panel)}
+.foot{max-width:var(--max);margin:0 auto;padding:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px}
+.foot .tag2{font-weight:700;color:var(--ink)}
+
+@media(max-width:900px){ .cols{grid-template-columns:1fr} }
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:14px;padding-top:18px}
+  .scene{height:150px}
+  .topnav{order:3;width:100%;margin-inline-start:0}
+}
+@media(max-width:520px){
+  .wrap{padding:0 13px}
+  .card{padding:13px}
+  .kpi .v{font-size:20px}
+  .foot{flex-direction:column;align-items:flex-start;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){ .hl,.ln{animation:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <span class="dot"></span>
+    <span class="brand">Eng Amer Karim</span>
+    <span class="badge">AK125</span>
+    <nav class="topnav">
+      <a href="#tahlil">التحليل</a>
+      <a href="#natayeg">النتايج</a>
+      <a href="#hisab">الحساب</a>
+      <a href="#asela">أسئلة</a>
+    </nav>
+    <button class="sndbtn" id="sndBtn" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1>الصق نصك <em>وشوف أرقامه</em><br>كلمة كلمة وحرف حرف</h1>
+      <p class="lede">الأداة بتقرا النص اللي بتكتبه وتحسب على طول: عدد الكلمات والحروف والجمل والفقرات، زمن القراءة التقريبي، أكثر الكلمات تكرارًا، أطول كلمة، وتفصيل الحروف عربية/لاتينية/أرقام. كل حاجة بتتحدث وأنت بتكتب، ومفيش أي نص بيتبعت لأي مكان.</p>
+      <div class="pills">
+        <span class="pill">عربي وإنجليزي</span>
+        <span class="pill">زمن قراءة</span>
+        <span class="pill">أكثر الكلمات تكرارًا</span>
+        <span class="pill">تنظيف المسافات</span>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 320 196" preserveAspectRatio="none">
+        <g class="ln" fill="#ded9cf">
+          <rect x="28" y="34" width="240" height="9" rx="4"/>
+          <rect x="28" y="56" width="196" height="9" rx="4"/>
+          <rect x="28" y="78" width="228" height="9" rx="4"/>
+        </g>
+        <rect class="hl" x="28" y="100" width="0" height="12" rx="6" fill="#1f6f8b" opacity=".22"/>
+        <g class="ln" fill="#ded9cf">
+          <rect x="28" y="102" width="168" height="9" rx="4"/>
+          <rect x="28" y="124" width="210" height="9" rx="4"/>
+          <rect x="28" y="146" width="120" height="9" rx="4"/>
+        </g>
+      </svg>
+      <span class="cap">كل سطر <b>بيتحسب</b> وأنت بتكتب</span>
+    </div>
+  </section>
+
+  <section id="tahlil">
+    <h2>التحليل</h2>
+    <p class="sub">اكتب أو الصق النص، والأرقام بتتحدث لوحدها. مفيش زرار «احسب» محتاج تدوسه.</p>
+    <div class="card">
+      <textarea class="f" id="txt" placeholder="اكتب أو الصق النص هنا…"></textarea>
+      <div class="actions">
+        <button class="btn p" id="sampleBtn" type="button">نص تجريبي</button>
+        <button class="btn s" id="cleanBtn" type="button">نظّف المسافات</button>
+        <button class="btn s" id="clearBtn" type="button">امسح</button>
+      </div>
+
+      <div class="kpis" id="kpis">
+        <div class="kpi hi"><div class="k">الكلمات</div><div class="v" id="kWords">0</div><div class="n">كلمة</div></div>
+        <div class="kpi"><div class="k">الحروف</div><div class="v" id="kChars">0</div><div class="n">بدون مسافات</div></div>
+        <div class="kpi"><div class="k">الجمل</div><div class="v" id="kSent">0</div><div class="n">جملة</div></div>
+        <div class="kpi"><div class="k">الفقرات</div><div class="v" id="kPara">0</div><div class="n">فقرة</div></div>
+        <div class="kpi"><div class="k">زمن القراءة</div><div class="v" id="kRead">0</div><div class="n">دقيقة</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="natayeg">
+    <h2>النتايج بالتفصيل</h2>
+    <p class="sub">أكثر الكلمات تكرارًا، وتفصيل نوع الحروف في النص.</p>
+    <div class="cols">
+      <div class="panel">
+        <h3>أكثر 10 كلمات تكرارًا</h3>
+        <ul class="words" id="wordsList"><li class="muted">لسه مفيش نص.</li></ul>
+      </div>
+      <div class="panel">
+        <h3>تفصيل الحروف</h3>
+        <div class="split" id="splitBox">
+          <div class="row"><span>عربية</span><span class="tbar ar"><i id="barAr"></i></span><span class="num" id="nAr">0</span></div>
+          <div class="row"><span>لاتينية</span><span class="tbar la"><i id="barLa"></i></span><span class="num" id="nLa">0</span></div>
+          <div class="row"><span>أرقام</span><span class="tbar di"><i id="barDi"></i></span><span class="num" id="nDi">0</span></div>
+          <div class="row"><span>غير كده</span><span class="tbar ot"><i id="barOt"></i></span><span class="num" id="nOt">0</span></div>
+        </div>
+        <h3 style="margin-top:16px">حاجات تانية</h3>
+        <div class="muted" id="extra">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hisab">
+    <h2>الأرقام بتتحسب إزاي</h2>
+    <p class="sub">القواعد مكتوبة صريحة عشان تعرف النتيجة جاية من إيه.</p>
+    <div class="fgrid">
+      <div class="fcard">
+        <h3>الكلمات</h3>
+        <div class="eq">words = split(text, whitespace).length</div>
+        <p>أي مسافة أو سطر جديد بيفصل كلمة. الأرقام والرموز اللي بين مسافات بتتحسب كلمة زي أي كلمة.</p>
+      </div>
+      <div class="fcard">
+        <h3>الجمل</h3>
+        <div class="eq">split on . ! ? ؟ …</div>
+        <p>وأي سطر جديد بيعتبر نهاية جملة. الجملة الفاضية مش بتتحسب.</p>
+      </div>
+      <div class="fcard">
+        <h3>زمن القراءة</h3>
+        <div class="eq">minutes = words / 200</div>
+        <p>سرعة قراءة متوسطة 200 كلمة في الدقيقة. أقل من دقيقة بتتعرض بأرقام عشرية.</p>
+      </div>
+      <div class="fcard">
+        <h3>أكثر الكلمات</h3>
+        <div class="eq">count(tokens) after strip(punct)</div>
+        <p>الكلمة بتتاخد من الحروف والأرقام بس، ويتم تجاهل علامات الترقيم، والحروف الكبيرة بتتحول لصغيرة في الإنجليزي.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="asela">
+    <h2>أسئلة بتتكرر</h2>
+    <details>
+      <summary>النص بيتبعت لأي سيرفر؟</summary>
+      <p>لأ. كل الحساب بيحصل جوه الصفحة بكود JavaScript، والنص مش بيتحفظ ولا بيتبعت لأي مكان. لو عملت تحديث للصفحة، النص بيروح.</p>
+    </details>
+    <details>
+      <summary>ليه عدد الكلمات مختلف عن برامج تانية؟</summary>
+      <p>لأن كل برنامج بيعرّف «الكلمة» بطريقة. هنا أي حاجة بين مسافتين بتتحسب كلمة، والأرقام والرموز المستقلة بتتحسب كمان. لو عايز عدد الكلمات الحقيقية بس، استخدم «نظّف المسافات» الأول.</p>
+    </details>
+    <details>
+      <summary>«نظّف المسافات» بيعمل إيه بالظبط؟</summary>
+      <p>بيشيل المسافات الزايدة والمسافات اللي في أول ونهاية كل سطر، وبيحوّل كل مسافة زايدة لمسافة واحدة. النص نفسه والكلمات مش بتتغير.</p>
+    </details>
+    <details>
+      <summary>الأداة بتفرّق بين العربي والإنجليزي؟</summary>
+      <p>أيوه في تفصيل الحروف: بيفصل الحروف العربية (من نطاق اليونيكود العربي) عن اللاتينية عن الأرقام عن أي رمز تاني، وبيوضح نسبة كل نوع من إجمالي الحروف.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div><span class="tag2">Eng Amer Karim · AK125</span></div>
+    <div>
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة الذاتية</a> ·
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">الموقع</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  var SAMPLE = "القراءة اليومية عادة صغيرة بتفرق كتير في وقت طويل. لو قرأت عشر صفحات كل يوم، هتخلص كتاب كامل في شهر تقريبًا. الأهم إنك تختار وقت ثابت ومكان هادي.\n\nالكتابة كمان محتاجة تمرين مستمر. اكتب فقرة واحدة كل يوم عن أي حاجة حصلت معاك. بعد شهر هتلاقي عندك تلاتين فقرة كاملة.";
+
+  var sndOn = false, actx = null;
+  function tone(f, d, t){
+    if (!sndOn) return;
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = t || "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.11, actx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + d);
+      o.connect(g); g.connect(actx.destination);
+      o.start(); o.stop(actx.currentTime + d + 0.02);
+    } catch (e) {}
+  }
+  $("sndBtn").addEventListener("click", function(){
+    sndOn = !sndOn;
+    this.textContent = sndOn ? "الصوت: شغال" : "الصوت: مقفول";
+    if (sndOn) { tone(560, .09); setTimeout(function(){ tone(780, .11); }, 90); }
+  });
+
+  /* ---------- analysis ---------- */
+  function analyze(text){
+    text = String(text == null ? "" : text);
+    var trimmed = text.trim();
+    var words = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+    var charsNoSpace = text.replace(/\s/g, "").length;
+    var sentences = trimmed ? trimmed.split(/[.!?؟…\n]+/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; }) : [];
+    var paragraphs = trimmed ? trimmed.split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(function(p){ return p.length > 0; }) : [];
+
+    var tokens = trimmed ? (trimmed.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []) : [];
+    var counts = {};
+    tokens.forEach(function(w){ counts[w] = (counts[w] || 0) + 1; });
+    var top = Object.keys(counts).map(function(w){ return {w: w, n: counts[w]}; })
+      .sort(function(a, b){ return b.n - a.n || b.w.length - a.w.length || a.w.localeCompare(b.w); })
+      .slice(0, 10);
+
+    var longest = "";
+    tokens.forEach(function(w){ if (w.length > longest.length) longest = w; });
+
+    var ar = 0, la = 0, di = 0, ot = 0;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i), c = text.charCodeAt(i);
+      if (/\s/.test(ch)) continue;
+      if (/[\u0600-\u06FF\u0750-\u077F]/.test(ch)) ar++;
+      else if (/[A-Za-z]/.test(ch)) la++;
+      else if (/[0-9\u0660-\u0669]/.test(ch)) di++;
+      else ot++;
+    }
+    var totalLetters = ar + la + di + ot;
+
+    return {
+      text: text,
+      words: words.length,
+      chars: text.length,
+      charsNoSpace: charsNoSpace,
+      sentences: sentences.length,
+      paragraphs: paragraphs.length,
+      readMinutes: words.length / 200,
+      top: top,
+      uniqueWords: Object.keys(counts).length,
+      longest: longest,
+      avgSentence: sentences.length ? words.length / sentences.length : 0,
+      avgWord: tokens.length ? tokens.reduce(function(s, w){ return s + w.length; }, 0) / tokens.length : 0,
+      letters: {ar: ar, la: la, di: di, other: ot, total: totalLetters}
+    };
+  }
+
+  function readLabel(mins, words){
+    if (!words) return "0";
+    if (mins < 1) return mins.toFixed(2);
+    if (mins < 10) return mins.toFixed(1);
+    return String(Math.round(mins));
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var a = analyze($("txt").value);
+    $("kWords").textContent = String(a.words);
+    $("kChars").textContent = String(a.charsNoSpace);
+    $("kSent").textContent = String(a.sentences);
+    $("kPara").textContent = String(a.paragraphs);
+    $("kRead").textContent = readLabel(a.readMinutes, a.words);
+
+    if (!a.top.length) {
+      $("wordsList").innerHTML = "<li class='muted'>لسه مفيش نص. اكتب حاجة أو اضغط «نص تجريبي».</li>";
+    } else {
+      var max = a.top[0].n;
+      $("wordsList").innerHTML = a.top.map(function(t){
+        var pct = a.words ? (t.n / a.words * 100) : 0;
+        var w = Math.max(6, Math.round(t.n / max * 100));
+        return "<li><span class='w'>" + esc(t.w) + "</span><span class='c'>" + t.n + " × · " + pct.toFixed(1) + "%</span>" +
+               "<span class='bar'><i style='width:" + w + "%'></i></span></li>";
+      }).join("");
+    }
+
+    var L = a.letters, tot = L.total || 1;
+    $("nAr").textContent = String(L.ar); $("nLa").textContent = String(L.la);
+    $("nDi").textContent = String(L.di); $("nOt").textContent = String(L.other);
+    $("barAr").style.width = (L.ar / tot * 100) + "%";
+    $("barLa").style.width = (L.la / tot * 100) + "%";
+    $("barDi").style.width = (L.di / tot * 100) + "%";
+    $("barOt").style.width = (L.other / tot * 100) + "%";
+
+    var extra = [];
+    extra.push("أطول كلمة: <b class='ltr'>" + (a.longest ? esc(a.longest) : "—") + "</b>");
+    extra.push("كلمات مختلفة: <b class='num'>" + a.uniqueWords + "</b>");
+    extra.push("متوسط طول الجملة: <b class='num'>" + a.avgSentence.toFixed(1) + "</b> كلمة");
+    extra.push("متوسط طول الكلمة: <b class='num'>" + a.avgWord.toFixed(1) + "</b> حرف");
+    extra.push("إجمالي الحروف: <b class='num'>" + L.total + "</b>");
+    $("extra").innerHTML = extra.join("<br>");
+    return a;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];
+    });
+  }
+
+  /* ---------- events ---------- */
+  $("txt").addEventListener("input", render);
+  $("sampleBtn").addEventListener("click", function(){
+    $("txt").value = SAMPLE;
+    render();
+    tone(620, .09); setTimeout(function(){ tone(860, .11); }, 90);
+  });
+  $("cleanBtn").addEventListener("click", function(){
+    var v = $("txt").value;
+    var cleaned = v.replace(/[ \t]+/g, " ").replace(/[ ]*\n[ ]*/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    $("txt").value = cleaned;
+    render();
+    tone(520, .09, "triangle");
+  });
+  $("clearBtn").addEventListener("click", function(){
+    $("txt").value = "";
+    render();
+    tone(300, .12, "sawtooth");
+  });
+
+  /* ---------- boot ---------- */
+  render();
+
+  window.__kalimat = {
+    analyze: analyze,
+    render: render,
+    sample: function(){ return SAMPLE; },
+    setText: function(t){ $("txt").value = String(t); return render(); },
+    state: function(){ return analyze($("txt").value); }
+  };
+})();
+</script>
+</body>
+</html>
